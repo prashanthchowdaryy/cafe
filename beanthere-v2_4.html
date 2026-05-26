@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bean There — Bold Brews • Chill Vibes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#FAF7F2;--cream:#F2EBE0;--sand:#E8DDD0;--warm:#C9B49A;--coffee:#7B5338;--espresso:#3E2210;--roast:#8B6347;--gold:#B8935A;--td:#1E120A;--tm:#5A3E2B;--tl:#9B8070;--ease:cubic-bezier(0.22,1,0.36,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--ivory);color:var(--td);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+::selection{background:var(--coffee);color:var(--ivory)}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--coffee);border-radius:2px}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4;mix-blend-mode:multiply}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.8rem 3.5rem;display:flex;align-items:center;justify-content:space-between;transition:all .7s var(--ease)}
+nav.sc{background:rgba(250,247,242,.93);backdrop-filter:blur(24px);padding:1.1rem 3.5rem;border-bottom:1px solid rgba(123,83,56,.12);box-shadow:0 4px 40px rgba(62,34,16,.06)}
+.nl{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:var(--espresso);text-decoration:none;cursor:pointer;letter-spacing:.04em;transition:color .3s}
+.nl:hover{color:var(--coffee)}
+.nlinks{display:flex;gap:2.8rem;list-style:none}
+.nlinks a{color:var(--tm);text-decoration:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;transition:color .3s;cursor:pointer}
+.nlinks a:hover{color:var(--espresso)}
+.nres{background:var(--espresso);color:var(--ivory);padding:.6rem 1.8rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;font-family:'DM Sans',sans-serif;border:none;cursor:pointer;transition:all .4s var(--ease);text-decoration:none}
+.nres:hover{background:var(--coffee);transform:translateY(-1px)}
+.mbt{display:none;background:transparent;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.mbt span{display:block;width:22px;height:1.5px;background:var(--espresso);transition:all .4s var(--ease)}
+
+.page{display:none}.page.active{display:block}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:720px;display:flex;align-items:center;overflow:hidden}
+.hbg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920&q=95');background-size:cover;background-position:center 30%;transform:scale(1.06);animation:hf 18s ease-in-out infinite alternate}
+@keyframes hf{from{transform:scale(1.06) translateY(0)}to{transform:scale(1.1) translateY(-1.5%)}}
+.hov{position:absolute;inset:0;background:linear-gradient(105deg,rgba(250,247,242,.96) 0%,rgba(242,235,224,.85) 35%,rgba(242,235,224,.3) 65%,rgba(250,247,242,.1) 100%)}
+.hcont{position:relative;z-index:2;padding:0 3.5rem;max-width:720px}
+.hey{font-size:.7rem;letter-spacing:.45em;text-transform:uppercase;color:var(--coffee);margin-bottom:1.8rem;opacity:0;animation:su 1s var(--ease) .4s forwards;display:flex;align-items:center;gap:1rem}
+.hey::before{content:'';display:inline-block;width:32px;height:1px;background:var(--coffee)}
+.ht{font-family:'Cormorant Garamond',serif;font-size:clamp(5.5rem,11vw,10.5rem);font-weight:600;line-height:.88;color:var(--espresso);letter-spacing:-.02em;opacity:0;animation:su 1.2s var(--ease) .65s forwards}
+.ht em{font-style:italic;color:var(--coffee);display:block}
+.htag{font-family:'Libre Baskerville',serif;font-size:clamp(1rem,1.8vw,1.35rem);font-style:italic;color:var(--roast);margin-top:1.8rem;letter-spacing:.06em;opacity:0;animation:su 1.2s var(--ease) .9s forwards}
+.hact{margin-top:3.5rem;display:flex;gap:1.2rem;opacity:0;animation:su 1.2s var(--ease) 1.15s forwards}
+.bd{background:var(--espresso);color:var(--ivory);padding:1rem 2.8rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:all .4s var(--ease);text-decoration:none;display:inline-block}
+.bd:hover{background:var(--coffee);transform:translateY(-2px);box-shadow:0 12px 40px rgba(62,34,16,.2)}
+.bl{background:transparent;color:var(--espresso);padding:1rem 2.8rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;border:1.5px solid rgba(62,34,16,.35);cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .4s var(--ease);text-decoration:none;display:inline-block}
+.bl:hover{border-color:var(--espresso);background:rgba(62,34,16,.06);transform:translateY(-2px)}
+.hscr{position:absolute;bottom:3rem;right:3.5rem;display:flex;flex-direction:column;align-items:center;gap:.7rem;opacity:0;animation:su 1.2s var(--ease) 1.6s forwards}
+.hscr span{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--tl);writing-mode:vertical-rl}
+.sbar{width:1px;height:55px;background:linear-gradient(to bottom,var(--coffee),transparent);animation:sp 2.2s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.3;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+@keyframes su{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.mqs{background:var(--espresso);padding:1rem 0;overflow:hidden;white-space:nowrap}
+.mqi{display:inline-block;animation:mq 28s linear infinite}
+.mqi span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(250,247,242,.5);padding:0 2.5rem}
+.mqi span.ac{color:var(--warm)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* STATS */
+.sbar2{background:var(--cream);padding:4rem 3.5rem;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--sand)}
+.si{text-align:center;padding:1rem}
+.si:not(:last-child){border-right:1px solid var(--sand)}
+.sn{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:600;color:var(--espresso);display:block;line-height:1}
+.sl{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tl);margin-top:.6rem;display:block}
+
+/* SECTIONS */
+.sec{padding:9rem 3.5rem}.secsm{padding:6rem 3.5rem}
+.ey{font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;color:var(--coffee);margin-bottom:1.5rem;display:flex;align-items:center;gap:.9rem}
+.ey::before{content:'';display:inline-block;width:28px;height:1px;background:var(--coffee)}
+.hxl{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5.5vw,5.5rem);font-weight:600;line-height:1.05;color:var(--espresso);letter-spacing:-.02em}
+.hxl em{font-style:italic;color:var(--coffee)}
+.bt{font-size:.97rem;line-height:1.85;color:var(--tm);max-width:560px}
+
+/* SIG GRID */
+.sgg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:4.5rem}
+.sgc{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer}
+.sgc img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.sgc:hover img{transform:scale(1.07)}
+.sgco{position:absolute;inset:0;background:linear-gradient(to top,rgba(62,34,16,.75) 0%,rgba(62,34,16,.1) 55%,transparent 100%)}
+.sgcb{position:absolute;bottom:0;padding:2.2rem}
+.snum{font-size:.65rem;letter-spacing:.3em;color:var(--warm);margin-bottom:.5rem}
+.sname{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:var(--ivory)}
+.sdesc{font-size:.8rem;color:rgba(250,247,242,.7);margin-top:.35rem;font-style:italic}
+
+/* SPLIT */
+.spl{display:grid;grid-template-columns:1fr 1fr;min-height:88vh}
+.spli{position:relative;overflow:hidden}
+.spli img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.spl:hover .spli img{transform:scale(1.04)}
+.splc{background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:7rem 6rem}
+.splc.dk{background:var(--espresso)}
+.splc.dk .ey{color:var(--warm)}.splc.dk .ey::before{background:var(--warm)}
+.splc.dk .hxl{color:var(--ivory)}.splc.dk .hxl em{color:var(--warm)}
+.splc.dk .bt{color:rgba(250,247,242,.65);max-width:100%}
+
+/* WIDE QUOTE */
+.wq{position:relative;height:75vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.wq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.03);transition:transform 8s var(--ease)}
+.wq:hover img{transform:scale(1)}
+.wqo{position:absolute;inset:0;background:rgba(250,247,242,.78)}
+.wqt{position:relative;z-index:2;text-align:center;padding:0 2rem;max-width:900px}
+.wqt blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4.5vw,4.5rem);font-weight:300;font-style:italic;color:var(--espresso);line-height:1.25}
+.wqt blockquote strong{font-weight:600;color:var(--coffee)}
+.wqt cite{display:block;margin-top:1.5rem;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--tl);font-style:normal}
+
+/* MENU STRIP */
+.sth{display:flex;justify-content:space-between;align-items:flex-end;padding:0 3.5rem 3rem}
+.ms{display:flex;gap:1.5px}
+.msi{flex:1;position:relative;height:58vh;overflow:hidden;cursor:pointer;transition:flex .7s var(--ease)}
+.msi:hover{flex:2.8}
+.msi img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.msi:hover img{transform:scale(1.04)}
+.msio{position:absolute;inset:0;background:linear-gradient(to top,rgba(62,34,16,.85),rgba(62,34,16,.2) 50%,transparent)}
+.mslb{position:absolute;bottom:1.8rem;left:1.8rem;right:1.8rem}
+.mscat{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--warm);margin-bottom:.3rem}
+.msn{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--ivory)}
+
+/* TESTIMONIALS */
+.ts{background:var(--cream);padding:9rem 3.5rem}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:5rem}
+.tc{background:var(--ivory);padding:3rem;border:1.5px solid var(--sand);transition:all .5s var(--ease);position:relative}
+.tc:hover{border-color:var(--warm);transform:translateY(-4px);box-shadow:0 20px 60px rgba(62,34,16,.08)}
+.tstars{color:var(--gold);font-size:.72rem;letter-spacing:.15em;margin-bottom:1.2rem}
+.tq{font-family:'Libre Baskerville',serif;font-size:.97rem;font-style:italic;line-height:1.8;color:var(--td);margin-bottom:1.8rem}
+.ta{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--coffee);font-weight:500}
+.tc::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:8rem;font-weight:700;color:var(--sand);position:absolute;top:-1.5rem;left:2rem;line-height:1;pointer-events:none}
+
+/* VISIT */
+.vs{display:grid;grid-template-columns:1fr 1fr;min-height:65vh}
+.vi{position:relative;overflow:hidden}.vi img{width:100%;height:100%;object-fit:cover}
+.vc{background:var(--espresso);display:flex;flex-direction:column;justify-content:center;padding:6rem}
+.vc .ey{color:var(--warm)}.vc .ey::before{background:var(--warm)}
+.vc .hxl{color:var(--ivory);font-size:clamp(2rem,3.5vw,3.5rem)}.vc .hxl em{color:var(--warm)}
+.va{font-size:.87rem;line-height:1.75;color:rgba(250,247,242,.55);margin-top:1.8rem;font-style:italic}
+
+/* PAGE HERO */
+.ph{height:62vh;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:5rem 3.5rem}
+.phbg{position:absolute;inset:0;background-size:cover;background-position:center 65%}
+.pho{position:absolute;inset:0;background:linear-gradient(to top,rgba(250,247,242,1) 0%,rgba(250,247,242,.7) 30%,rgba(250,247,242,.15) 70%,rgba(250,247,242,.05) 100%)}
+.phc{position:relative;z-index:2}
+.phc .ey{margin-bottom:1rem}
+.phc h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,8vw,8rem);font-weight:600;color:var(--espresso);line-height:.9}
+.phc h1 em{font-style:italic;color:var(--coffee)}
+
+/* MENU CATS */
+.mcats{background:var(--ivory);position:sticky;top:70px;z-index:100;padding:1.4rem 3.5rem;display:flex;gap:.5rem;border-bottom:1px solid var(--sand);overflow-x:auto;scrollbar-width:none}
+.mcats::-webkit-scrollbar{display:none}
+.cb{background:transparent;border:1.5px solid var(--sand);color:var(--tm);padding:.52rem 1.4rem;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .3s}
+.cb.active,.cb:hover{background:var(--espresso);border-color:var(--espresso);color:var(--ivory)}
+
+/* FEATURED */
+.fi{display:grid;grid-template-columns:1fr 1fr;min-height:580px}
+.fim{position:relative;overflow:hidden}.fim img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}.fim:hover img{transform:scale(1.04)}
+.fib{background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:6rem}
+.fbg{display:inline-block;background:var(--espresso);color:var(--ivory);font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;padding:.4rem 1rem;margin-bottom:1.5rem;font-weight:600}
+.ft{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:600;color:var(--espresso);line-height:1.1}
+.ft em{font-style:italic;color:var(--coffee)}
+.fd{margin-top:1.5rem;font-size:.95rem;line-height:1.85;color:var(--tm)}
+.fp{margin-top:2.5rem;font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;color:var(--espresso)}
+
+/* MENU — RESTAURANT LIST STYLE */
+.msec{padding:0}
+.mst{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:600;color:var(--espresso)}
+.mst em{font-style:italic;color:var(--coffee)}
+.ml{width:40px;height:1.5px;background:var(--coffee);margin:.8rem 0 0}
+.menu-section{transition:opacity .3s}
+.menu-section.hidden{display:none}
+.msec-head{padding:4.5rem 3.5rem 0;display:grid;grid-template-columns:1fr auto;align-items:end;border-top:1px solid var(--sand)}
+.msec-head:first-child,.menu-section:first-child .msec-head{border-top:none}
+.msec-count{font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:var(--tl);margin-bottom:.35rem}
+.mg{padding:2rem 3.5rem 3rem;display:flex;flex-direction:column;gap:0}
+.mc{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;padding:1.35rem 0;border-bottom:1px solid rgba(123,83,56,.1);position:relative;cursor:default;transition:background .3s ease}
+.mc:last-child{border-bottom:none}
+.mc::before{content:'';position:absolute;inset:0 -3.5rem;background:var(--cream);opacity:0;transition:opacity .3s ease;z-index:0}
+.mc:hover::before{opacity:1}
+.mc-left{display:flex;flex-direction:column;gap:.28rem;position:relative;z-index:1}
+.mcn{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--espresso);display:flex;align-items:center;gap:.75rem;transition:color .3s ease;line-height:1.1}
+.mc:hover .mcn{color:var(--coffee)}
+.mtag{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;background:transparent;color:var(--coffee);padding:.18rem .55rem;border:1px solid rgba(123,83,56,.4);font-weight:600;flex-shrink:0;transition:background .3s ease,color .3s ease}
+.mc:hover .mtag{background:var(--coffee);color:var(--ivory)}
+.mcd{font-size:.8rem;line-height:1.5;color:var(--tl);font-style:italic;max-width:58ch}
+.mc-right{position:relative;z-index:1;text-align:right;flex-shrink:0}
+.mcp{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--espresso);white-space:nowrap}
+.mcimg,.mcb,.mcf{display:none!important}
+@media(max-width:900px){
+  .msec-head{padding:3.5rem 1.8rem 0;grid-template-columns:1fr}
+  .mg{padding:1.5rem 1.8rem 2rem}
+  .mc::before{inset:0 -1.8rem}
+  .mc{gap:1rem}
+}
+
+/* STORY */
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:7rem;padding:9rem 3.5rem;align-items:center}
+.stg.rv2{direction:rtl}.stg.rv2>*{direction:ltr}
+.stw{position:relative;aspect-ratio:4/5;overflow:hidden}
+.stw img{width:100%;height:100%;object-fit:cover}
+.stcap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(250,247,242,.9),transparent);padding:2.5rem 2rem 2rem;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--coffee);font-weight:500}
+.stc p{font-size:.97rem;line-height:1.9;color:var(--tm);margin-bottom:1.5rem}
+.stc p:first-of-type{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;color:var(--espresso);line-height:1.55;margin-bottom:2rem}
+
+/* VALUES */
+.vw{background:var(--cream);padding:9rem 3.5rem}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5rem;margin-top:5rem}
+.vcd{padding:3rem;background:var(--ivory);border:1.5px solid var(--sand);transition:all .5s var(--ease)}
+.vcd:hover{border-color:var(--warm);box-shadow:0 16px 48px rgba(62,34,16,.07);transform:translateY(-4px)}
+.vn{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:600;color:var(--sand);display:block;line-height:1;margin-bottom:1.5rem}
+.vt{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--espresso);margin-bottom:1rem}
+.vb{font-size:.9rem;line-height:1.75;color:var(--tl)}
+
+/* FOUNDERS */
+.fw{padding:9rem 3.5rem;text-align:center}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:860px;margin:5rem auto 0}
+.fcd{padding:3.5rem;border:1.5px solid var(--sand);transition:all .5s var(--ease)}
+.fcd:hover{border-color:var(--warm);box-shadow:0 20px 60px rgba(62,34,16,.08)}
+.fimg{width:110px;height:110px;border-radius:50%;object-fit:cover;margin:0 auto 1.8rem;display:block;border:3px solid var(--cream);box-shadow:0 8px 30px rgba(62,34,16,.12)}
+.fn{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--espresso);margin-bottom:.3rem}
+.fr{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--coffee);margin-bottom:1.2rem;font-weight:500}
+.fb{font-size:.9rem;line-height:1.8;color:var(--tl)}
+
+/* EXP HERO */
+.exph{height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.exphbg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1920&q=95');background-size:cover;background-position:center}
+.expho{position:absolute;inset:0;background:rgba(250,247,242,.72)}
+.exphc{position:relative;z-index:2;text-align:center;padding:0 2rem}
+.exphc h1{font-family:'Cormorant Garamond',serif;font-size:clamp(5rem,12vw,12rem);font-weight:600;line-height:.88;color:var(--espresso)}
+.exphc h1 em{font-style:italic;color:var(--coffee);display:block}
+.exphc p{margin-top:2.5rem;font-family:'Libre Baskerville',serif;font-size:1.25rem;font-style:italic;color:var(--tm)}
+
+/* EXP MOSAIC */
+.expm{padding:0 3.5rem 9rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5px}
+.ext{position:relative;height:68vh;overflow:hidden;cursor:pointer}
+.ext.w{grid-column:span 2;height:80vh}
+.ext img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.ext:hover img{transform:scale(1.06)}
+.exto{position:absolute;inset:0;background:linear-gradient(to top,rgba(250,247,242,.92) 0%,rgba(250,247,242,.3) 40%,transparent 70%);transition:background .6s}
+.ext:hover .exto{background:linear-gradient(to top,rgba(250,247,242,.97) 0%,rgba(250,247,242,.5) 50%,rgba(250,247,242,.15) 100%)}
+.extb{position:absolute;bottom:0;left:0;right:0;padding:3.5rem;transform:translateY(12px);transition:transform .7s var(--ease)}
+.ext:hover .extb{transform:translateY(0)}
+.extt{font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--coffee);margin-bottom:.8rem;font-weight:500}
+.extit{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,3rem);font-weight:600;color:var(--espresso);line-height:1.1}
+.extit em{font-style:italic;color:var(--coffee)}
+.extq{font-family:'Libre Baskerville',serif;font-size:.95rem;font-style:italic;color:var(--tm);opacity:0;margin-top:1rem;max-width:520px;line-height:1.65;transition:opacity .5s .1s}
+.ext:hover .extq{opacity:1}
+
+/* NIGHT CTA */
+.nc{position:relative;height:85vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ncbg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1920&q=90');background-size:cover;background-position:center}
+.nco{position:absolute;inset:0;background:rgba(250,247,242,.88)}
+.ncc{position:relative;z-index:2;text-align:center;max-width:680px;padding:0 2rem}
+.ncc h2{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5.5vw,5.5rem);font-weight:600;color:var(--espresso);line-height:1.1;margin:1.5rem 0 2rem}
+.ncc h2 em{font-style:italic;color:var(--coffee)}
+.ncc p{font-family:'Libre Baskerville',serif;font-size:1.15rem;font-style:italic;color:var(--tm);line-height:1.7}
+
+/* GALLERY */
+.gm{padding:5rem 3.5rem;columns:3;column-gap:1.5px}
+.gi{break-inside:avoid;margin-bottom:1.5px;overflow:hidden;cursor:pointer;position:relative}
+.gi img{width:100%;display:block;transition:transform .9s var(--ease)}
+.gi:hover img{transform:scale(1.05)}
+.gio{position:absolute;inset:0;background:rgba(250,247,242,0);display:flex;align-items:center;justify-content:center;transition:background .4s}
+.gi:hover .gio{background:rgba(250,247,242,.55)}
+.gio span{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--espresso);opacity:0;transform:translateY(8px);transition:all .4s var(--ease);font-weight:600}
+.gi:hover .gio span{opacity:1;transform:translateY(0)}
+
+/* CONTACT */
+.hr2{background:var(--espresso);display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.hc{padding:3rem 2rem;border-right:1px solid rgba(250,247,242,.1)}
+.hc:last-child{border-right:none}
+.hlb{font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--warm);margin-bottom:.8rem;font-weight:500}
+.hv{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--ivory);font-weight:500}
+.cl{display:grid;grid-template-columns:1fr 1.3fr}
+.cs{background:var(--cream);padding:7rem 5rem}
+.cb2{margin-bottom:3.5rem}
+.clb{font-size:.62rem;letter-spacing:.38em;text-transform:uppercase;color:var(--coffee);margin-bottom:.9rem;font-weight:600}
+.cv{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--espresso);line-height:1.7}
+.cv a{color:var(--coffee);text-decoration:none}
+.fs{background:var(--ivory);padding:7rem 5rem}
+.fg2{margin-bottom:2rem}
+.flb{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--coffee);margin-bottom:.75rem;font-weight:600}
+.fc{width:100%;background:var(--cream);border:1.5px solid var(--sand);color:var(--td);padding:1rem 1.3rem;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s,box-shadow .3s;appearance:none;border-radius:0}
+.fc::placeholder{color:rgba(90,62,43,.3)}
+.fc:focus{border-color:var(--coffee);box-shadow:0 0 0 3px rgba(123,83,56,.07)}
+.fta{height:130px;resize:vertical}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.fsub{width:100%;background:var(--espresso);color:var(--ivory);padding:1.2rem;border:none;font-family:'DM Sans',sans-serif;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;font-weight:600;transition:all .4s var(--ease);margin-top:1rem}
+.fsub:hover{background:var(--coffee);transform:translateY(-2px);box-shadow:0 12px 40px rgba(62,34,16,.18)}
+.mw{height:380px;overflow:hidden}
+.mw iframe{width:100%;height:100%;border:none;filter:sepia(25%) saturate(.7) brightness(1.05);transition:filter .4s}
+.mw:hover iframe{filter:sepia(10%) saturate(.9) brightness(1.1)}
+
+/* FOOTER */
+footer{background:var(--espresso);padding:7rem 3.5rem 4rem}
+.fgd{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:5rem;padding-bottom:5rem;border-bottom:1px solid rgba(250,247,242,.1)}
+.flo{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:600;color:var(--ivory);display:block;margin-bottom:.8rem;cursor:pointer}
+.ftag2{font-family:'Libre Baskerville',serif;font-size:1.05rem;font-style:italic;color:var(--warm);margin-bottom:1.5rem}
+.fab{font-size:.87rem;line-height:1.75;color:rgba(250,247,242,.4)}
+.fct{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--warm);margin-bottom:1.8rem;font-weight:600}
+.fls{list-style:none;display:flex;flex-direction:column;gap:.9rem}
+.fls a{color:rgba(250,247,242,.45);text-decoration:none;font-size:.88rem;transition:color .3s;cursor:pointer}
+.fls a:hover{color:var(--ivory)}
+.fbot{display:flex;justify-content:space-between;align-items:center}
+.fcp{font-size:.75rem;color:rgba(250,247,242,.25)}
+.fso{display:flex;gap:2rem}
+.fso a{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,247,242,.35);text-decoration:none;transition:color .3s}
+.fso a:hover{color:var(--ivory)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(44px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* MOBILE NAV */
+#mob{display:none;position:fixed;inset:0;background:rgba(250,247,242,.98);z-index:2000;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem}
+#mob a{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:var(--espresso);text-decoration:none;cursor:pointer;transition:color .3s}
+#mob a:hover{color:var(--coffee)}
+#mobc{position:absolute;top:1.8rem;right:2rem;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--espresso)}
+
+@media(max-width:900px){
+nav{padding:1.2rem 1.8rem}nav.sc{padding:.9rem 1.8rem}
+.nlinks,.nres{display:none}.mbt{display:flex}
+.hcont{padding:0 1.8rem}.ht{font-size:4.5rem}.hscr{right:1.8rem}
+.sbar2{grid-template-columns:1fr 1fr}.si:nth-child(2){border-right:none}
+.sec,.secsm{padding:5rem 1.8rem}
+.sgg{grid-template-columns:1fr}
+.spl{grid-template-columns:1fr;min-height:auto}.spli{height:55vw}.splc{padding:4rem 2rem}
+.ms{flex-direction:column}.msi{height:44vw;flex:unset}
+.ts{padding:6rem 1.8rem}.tg{grid-template-columns:1fr}
+.vs{grid-template-columns:1fr;min-height:auto}.vi{height:55vw}.vc{padding:4rem 2rem}
+.fi{grid-template-columns:1fr;min-height:auto}.fib{padding:3.5rem 2rem}
+.msec{padding:4rem 1.8rem}
+.stg{grid-template-columns:1fr;gap:3rem;padding:6rem 1.8rem}.stg.rv2{direction:ltr}
+.vw{padding:6rem 1.8rem}.vg{grid-template-columns:1fr;gap:2rem}
+.fw{padding:6rem 1.8rem}.fg{grid-template-columns:1fr}
+.expm{grid-template-columns:1fr;padding:0 1.8rem 6rem}
+.ext.w{grid-column:span 1;height:60vw}.ext{height:60vw}
+.gm{columns:2;padding:4rem 1.8rem}
+.cl{grid-template-columns:1fr}.cs,.fs{padding:5rem 2rem}
+.hr2{grid-template-columns:1fr}.hc{border-right:none;border-bottom:1px solid rgba(250,247,242,.1)}
+.fgd{grid-template-columns:1fr;gap:2.5rem}.fbot{flex-direction:column;gap:1rem;text-align:center}
+.fr2{grid-template-columns:1fr}.sth{flex-direction:column;gap:1.5rem;align-items:flex-start}
+.ph{padding:3.5rem 1.8rem}
+.exphc h1{font-size:4.5rem}
+}
+@media(max-width:480px){.gm{columns:1}.ht{font-size:3.5rem}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <span class="nl" onclick="showPage('home')">Bean There</span>
+  <ul class="nlinks">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('menu')">Menu</a></li>
+    <li><a onclick="showPage('about')">Our Story</a></li>
+    <li><a onclick="showPage('experience')">Experience</a></li>
+    <li><a onclick="showPage('gallery')">Gallery</a></li>
+    <li><a onclick="showPage('contact')">Contact</a></li>
+  </ul>
+  <a class="nres" onclick="showPage('contact')">Reserve a Seat</a>
+  <button class="mbt" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<div id="mob">
+  <button id="mobc" onclick="toggleMob()">&#10005;</button>
+  <a onclick="showPage('home');toggleMob()">Home</a>
+  <a onclick="showPage('menu');toggleMob()">Menu</a>
+  <a onclick="showPage('about');toggleMob()">Our Story</a>
+  <a onclick="showPage('experience');toggleMob()">Experience</a>
+  <a onclick="showPage('gallery');toggleMob()">Gallery</a>
+  <a onclick="showPage('contact');toggleMob()">Contact</a>
+</div>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hbg" id="heroBg"></div><div class="hov"></div>
+    <div class="hcont">
+      <p class="hey">Hyderabad's Finest Late Night Cafe</p>
+      <h1 class="ht">Bean<em>There.</em></h1>
+      <p class="htag">Bold Brews &bull; Chill Vibes</p>
+      <div class="hact">
+        <a class="bd" onclick="showPage('menu')">Explore Menu</a>
+        <a class="bl" onclick="showPage('contact')">Visit Cafe</a>
+      </div>
+    </div>
+    <div class="hscr"><div class="sbar"></div><span>Scroll</span></div>
+  </section>
+
+  <div class="mqs"><div class="mqi">
+    <span class="ac">Bean There</span><span>Bold Brews</span><span class="ac">Chill Vibes</span><span>Gachibowli</span><span class="ac">Open Until 12:30 AM</span><span>Late Night Coffee</span><span class="ac">Hyderabad</span><span>Signature Maggi</span><span class="ac">Cold Brew</span><span>Bean There</span>
+    <span class="ac">Bean There</span><span>Bold Brews</span><span class="ac">Chill Vibes</span><span>Gachibowli</span><span class="ac">Open Until 12:30 AM</span><span>Late Night Coffee</span><span class="ac">Hyderabad</span><span>Signature Maggi</span><span class="ac">Cold Brew</span><span>Bean There</span>
+  </div></div>
+
+  <div class="sbar2">
+    <div class="si rv"><span class="sn">2+</span><span class="sl">Years of Craft</span></div>
+    <div class="si rv d1"><span class="sn">40+</span><span class="sl">Menu Items</span></div>
+    <div class="si rv d2"><span class="sn">12:30</span><span class="sl">Open Until AM</span></div>
+    <div class="si rv d3"><span class="sn">1K+</span><span class="sl">Happy Guests</span></div>
+  </div>
+
+  <!-- ORBITAL SIGNATURE CRAFT SECTION — FULL PAGE WHEEL -->
+  <section id="orbit-section" class="orbit-wrap">
+    <div class="orbit-sticky">
+      <!-- Background image layer -->
+      <div class="orbit-bg-img" id="orbitBgImg"></div>
+      <div class="orbit-bg-veil"></div>
+
+      <!-- Top eyebrow label -->
+      <div class="orbit-eyebrow">
+        <span class="ey" style="color:var(--warm);justify-content:center">— Signature Craft</span>
+      </div>
+
+      <!-- Central text block (name / desc / price) -->
+      <div class="orbit-center-text">
+        <div class="orbit-drink-name" id="orbitDrinkName">Cold Brew</div>
+        <div class="orbit-drink-desc" id="orbitDrinkDesc">18-hour steeped, silky smooth</div>
+        <div class="orbit-drink-price" id="orbitDrinkPrice">₹ 180</div>
+      </div>
+
+      <!-- The big wheel -->
+      <div class="orbit-wheel-wrap" id="orbitWheelWrap">
+        <div class="orbit-track" id="orbitTrack"></div>
+
+        <!-- Dashed orbit rings -->
+        <svg class="orbit-svg-rings" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="400" cy="400" r="310" fill="none" stroke="rgba(250,247,242,.18)" stroke-width="1.5" stroke-dasharray="8 14"/>
+          <circle cx="400" cy="400" r="240" fill="none" stroke="rgba(250,247,242,.09)" stroke-width="1"/>
+          <circle cx="400" cy="400" r="160" fill="none" stroke="rgba(250,247,242,.07)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <!-- Progress dots bottom centre -->
+      <div class="orbit-dots" id="orbitDots"></div>
+
+      <!-- Scroll hint -->
+      <div class="orbit-scroll-hint" id="orbitScrollHint">
+        <span>Scroll to explore</span>
+        <div class="orbit-scroll-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  /* ── FULL PAGE ORBITAL ─────────────────────────────── */
+  .orbit-wrap{
+    height:600vh;
+    position:relative;
+  }
+  .orbit-sticky{
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow:hidden;
+    background:var(--espresso);
+  }
+
+  /* Background image */
+  .orbit-bg-img{
+    position:absolute;inset:0;
+    background-size:cover;
+    background-position:center;
+    opacity:.35;
+    transition:background-image .01s, opacity .8s ease;
+    filter:saturate(.6);
+  }
+  .orbit-bg-veil{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse at center, rgba(62,34,16,.0) 0%, rgba(62,34,16,.55) 60%, rgba(62,34,16,.85) 100%);
+    pointer-events:none;
+    z-index:1;
+  }
+
+  /* Eyebrow */
+  .orbit-eyebrow{
+    position:absolute;
+    top:4rem;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:10;
+    white-space:nowrap;
+  }
+  .orbit-eyebrow .ey::before{background:var(--warm)}
+
+  /* Centre text */
+  .orbit-center-text{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    z-index:20;
+    text-align:center;
+    pointer-events:none;
+  }
+  .orbit-drink-name{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(3rem,7vw,7rem);
+    font-weight:600;
+    color:var(--ivory);
+    line-height:.95;
+    letter-spacing:-.03em;
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  .orbit-drink-desc{
+    font-family:'Libre Baskerville',serif;
+    font-size:clamp(.85rem,1.4vw,1.15rem);
+    font-style:italic;
+    color:var(--warm);
+    margin:.8rem 0 .6rem;
+    letter-spacing:.04em;
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  .orbit-drink-price{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.5rem,3vw,2.8rem);
+    font-weight:300;
+    color:rgba(250,247,242,.6);
+    letter-spacing:.06em;
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  .orbit-drink-name.changing,
+  .orbit-drink-desc.changing,
+  .orbit-drink-price.changing{
+    opacity:0;transform:translateY(12px);
+  }
+
+  /* Wheel wrapper */
+  .orbit-wheel-wrap{
+    position:absolute;
+    inset:0;
+    z-index:5;
+  }
+  .orbit-svg-rings{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:min(100vw,100vh);
+    height:min(100vw,100vh);
+    pointer-events:none;
+    opacity:.7;
+  }
+  .orbit-track{
+    position:absolute;
+    inset:0;
+  }
+
+  /* Orbit items */
+  .orbit-item{
+    position:absolute;
+    cursor:pointer;
+    z-index:8;
+    transition:opacity .4s ease;
+  }
+  .orbit-item-inner{
+    border-radius:50%;
+    overflow:hidden;
+    border:2px solid rgba(250,247,242,.3);
+    transition:border-color .5s ease, box-shadow .5s ease, transform .5s ease;
+    box-shadow:0 6px 28px rgba(0,0,0,.35);
+    background:var(--espresso);
+  }
+  .orbit-item-inner img{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+    filter:saturate(.7) brightness(.85);
+    transition:filter .5s ease;
+  }
+
+  /* Active item = large, bright, at top */
+  .orbit-item.active .orbit-item-inner{
+    border-color:var(--warm);
+    box-shadow:0 0 0 4px rgba(184,147,90,.25), 0 16px 50px rgba(0,0,0,.5);
+    transform:scale(1.18);
+  }
+  .orbit-item.active .orbit-item-inner img{
+    filter:saturate(1) brightness(1);
+  }
+
+  /* Item label under active */
+  .orbit-item-label{
+    position:absolute;
+    top:calc(100% + 10px);
+    left:50%;
+    transform:translateX(-50%);
+    font-size:.58rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--warm);
+    white-space:nowrap;
+    font-weight:600;
+    opacity:0;
+    transition:opacity .4s ease;
+    font-family:'DM Sans',sans-serif;
+  }
+  .orbit-item.active .orbit-item-label{opacity:1}
+
+  /* Inactive items slightly dimmed */
+  .orbit-item:not(.active){
+    opacity:.65;
+  }
+
+  /* Dots */
+  .orbit-dots{
+    position:absolute;
+    bottom:3.5rem;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:.7rem;
+    z-index:20;
+  }
+  .orbit-dot{
+    width:5px;height:5px;border-radius:50%;
+    background:rgba(250,247,242,.3);
+    transition:all .4s ease;
+    cursor:pointer;
+  }
+  .orbit-dot.active{
+    background:var(--warm);
+    transform:scale(1.6);
+  }
+
+  /* Scroll hint */
+  .orbit-scroll-hint{
+    position:absolute;
+    bottom:3rem;
+    right:3.5rem;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:.6rem;
+    z-index:20;
+    opacity:1;
+    transition:opacity .6s ease;
+  }
+  .orbit-scroll-hint.hidden{opacity:0}
+  .orbit-scroll-hint span{
+    font-size:.6rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:rgba(250,247,242,.4);
+    writing-mode:vertical-rl;
+  }
+  .orbit-scroll-line{
+    width:1px;height:48px;
+    background:linear-gradient(to bottom, rgba(250,247,242,.5), transparent);
+    animation:sp 2s ease-in-out infinite;
+  }
+
+  @media(max-width:900px){
+    .orbit-drink-name{font-size:clamp(2.2rem,10vw,4rem)}
+    .orbit-scroll-hint{display:none}
+  }
+  </style>
+
+  <script>
+  (function(){
+    const drinks = [
+      {
+        name:'Cold Brew',
+        desc:'18-hour steeped, silky smooth',
+        price:'₹ 180',
+        img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=90',
+        alt:'Cold Brew'
+      },
+      {
+        name:'Cappuccino',
+        desc:'Velvety micro-foam, pure balance',
+        price:'₹ 120',
+        img:'https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=800&q=90',
+        alt:'Cappuccino'
+      },
+      {
+        name:'Masala Chai',
+        desc:'Cardamom, ginger, cloves — the Indian soul',
+        price:'₹ 70',
+        img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&q=90',
+        alt:'Masala Chai'
+      },
+      {
+        name:'Caramel Frappe',
+        desc:'Blended, whipped, drizzled in golden caramel',
+        price:'₹ 170',
+        img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=800&q=90',
+        alt:'Caramel Frappe'
+      },
+      {
+        name:'Hazelnut Latte',
+        desc:'Rich hazelnut, creamy espresso, nutty warmth',
+        price:'₹ 160',
+        img:'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=800&q=90',
+        alt:'Hazelnut Latte'
+      }
+    ];
+
+    const N = drinks.length;
+    const track    = document.getElementById('orbitTrack');
+    const dotsEl   = document.getElementById('orbitDots');
+    const nameEl   = document.getElementById('orbitDrinkName');
+    const descEl   = document.getElementById('orbitDrinkDesc');
+    const priceEl  = document.getElementById('orbitDrinkPrice');
+    const bgImg    = document.getElementById('orbitBgImg');
+    const section  = document.getElementById('orbit-section');
+    const scrollHint = document.getElementById('orbitScrollHint');
+    const wrap     = document.getElementById('orbitWheelWrap');
+
+    let currentActive = -1;
+    let ringAngle = 0;
+    // Item sizes: active one is at top (12 o'clock), larger; rest smaller
+    const SIZE_ACTIVE  = Math.min(window.innerWidth, window.innerHeight) * 0.22;
+    const SIZE_REST    = Math.min(window.innerWidth, window.innerHeight) * 0.11;
+    const RADIUS_FRAC  = 0.38; // fraction of min(vw,vh)
+
+    // Build items
+    const items = drinks.map((d, i) => {
+      const el = document.createElement('div');
+      el.className = 'orbit-item';
+      el.innerHTML = `
+        <div class="orbit-item-inner">
+          <img src="${d.img}" alt="${d.alt}" loading="lazy"/>
+        </div>
+        <div class="orbit-item-label">${d.name}</div>
+      `;
+      track.appendChild(el);
+      return el;
+    });
+
+    // Build dots
+    const dots = drinks.map((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'orbit-dot';
+      dotsEl.appendChild(d);
+      return d;
+    });
+
+    function getViewportMin() {
+      return Math.min(window.innerWidth, window.innerHeight);
+    }
+
+    function positionItems(angleDeg) {
+      const vmin = getViewportMin();
+      const R  = vmin * RADIUS_FRAC;
+      const cx = window.innerWidth  / 2;
+      const cy = window.innerHeight / 2;
+
+      items.forEach((el, i) => {
+        const baseAngle = (360 / N) * i;
+        const a = (baseAngle + angleDeg) * (Math.PI / 180);
+        // Determine if this is the active (closest to top)
+        const normalised = ((baseAngle + angleDeg) % 360 + 360) % 360;
+        const distToTop  = Math.min(normalised, 360 - normalised);
+        const isActive   = distToTop < (360 / N / 2);
+        const sz = isActive ? vmin * 0.22 : vmin * 0.11;
+
+        const x = cx + R * Math.sin(a) - sz / 2;
+        const y = cy - R * Math.cos(a) - sz / 2;
+        el.style.left = x + 'px';
+        el.style.top  = y + 'px';
+        el.style.width = sz + 'px';
+        el.style.height = sz + 'px';
+        const inner = el.querySelector('.orbit-item-inner');
+        inner.style.width = sz + 'px';
+        inner.style.height = sz + 'px';
+        // Keep image upright
+        const img = el.querySelector('img');
+        if (img) img.style.transform = `rotate(${-angleDeg}deg)`;
+      });
+    }
+
+    function getActiveIndex(angleDeg) {
+      const step = 360 / N;
+      let best = 0, bestDist = Infinity;
+      drinks.forEach((_, i) => {
+        const a = ((i * step + angleDeg) % 360 + 360) % 360;
+        const dist = Math.min(a, 360 - a);
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      });
+      return best;
+    }
+
+    function setActive(idx) {
+      if (idx === currentActive) return;
+      currentActive = idx;
+      items.forEach((el, i) => el.classList.toggle('active', i === idx));
+      dots.forEach((d, i)  => d.classList.toggle('active', i === idx));
+
+      // Update bg
+      bgImg.style.backgroundImage = `url('${drinks[idx].img}')`;
+
+      // Update text
+      [nameEl, descEl, priceEl].forEach(el => el.classList.add('changing'));
+      setTimeout(() => {
+        nameEl.textContent  = drinks[idx].name;
+        descEl.textContent  = drinks[idx].desc;
+        priceEl.textContent = drinks[idx].price;
+        [nameEl, descEl, priceEl].forEach(el => el.classList.remove('changing'));
+      }, 230);
+    }
+
+    // Init
+    bgImg.style.backgroundImage = `url('${drinks[0].img}')`;
+    positionItems(0);
+    setActive(0);
+
+    // Scroll-driven rotation
+    function onScroll() {
+      const rect  = section.getBoundingClientRect();
+      const total = section.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const scrolled  = -rect.top;
+      const progress  = Math.max(0, Math.min(1, scrolled / total));
+      ringAngle = progress * 360;
+      positionItems(ringAngle);
+      setActive(getActiveIndex(ringAngle));
+      // Hide scroll hint after user starts scrolling
+      if (progress > 0.04) scrollHint.classList.add('hidden');
+      else scrollHint.classList.remove('hidden');
+    }
+
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', () => positionItems(ringAngle));
+    setTimeout(() => { positionItems(ringAngle); }, 50);
+  })();
+  </script>
+
+  <div class="spl">
+    <div class="spli rv"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1200&q=90" alt="Late Night" loading="lazy"></div>
+    <div class="splc">
+      <p class="ey rv">Late Night Hyderabad</p>
+      <h2 class="hxl rv d1" style="font-size:clamp(2rem,3.8vw,3.8rem)">When the city <em>slows down,</em> we come alive.</h2>
+      <p class="bt rv d2" style="margin-top:2rem;max-width:100%">Bean There was built for the late-night crowd — the final-chapter readers, the deadline fighters, the friends who just need one more cup before saying goodnight.</p>
+      <p class="bt rv d3" style="margin-top:1rem;max-width:100%;font-style:italic">Open every night until 12:30 AM, Gachibowli, Hyderabad.</p>
+      <a class="bd rv d4" style="margin-top:3rem;display:inline-block" onclick="showPage('experience')">Feel the Vibe</a>
+    </div>
+  </div>
+
+  <div class="wq">
+    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1920&q=90" alt="Atmosphere" loading="lazy">
+    <div class="wqo"></div>
+    <div class="wqt rv"><blockquote>"Some places feel like <strong>home</strong> even the first time you walk in."</blockquote><cite>— Bean There, Gachibowli</cite></div>
+  </div>
+
+  <section class="secsm" style="padding-bottom:0">
+    <div class="sth">
+      <div><p class="ey rv">The Menu</p><h2 class="hxl rv d1">Made for <em>every mood</em></h2></div>
+      <a class="bd rv" onclick="showPage('menu')">Full Menu</a>
+    </div>
+  </section>
+  <div class="ms">
+    <div class="msi"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=90" alt="Coffee" loading="lazy"><div class="msio"></div><div class="mslb"><p class="mscat">Coffees</p><h4 class="msn">Hot &amp; Cold</h4></div></div>
+    <div class="msi"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?w=800&q=90" alt="Maggi" loading="lazy"><div class="msio"></div><div class="mslb"><p class="mscat">Comfort</p><h4 class="msn">Signature Maggi</h4></div></div>
+    <div class="msi"><img src="https://images.unsplash.com/photo-1528736235302-52922df5c122?w=800&q=90" alt="Sandwich" loading="lazy"><div class="msio"></div><div class="mslb"><p class="mscat">Bites</p><h4 class="msn">Sandwiches</h4></div></div>
+    <div class="msi"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=90" alt="Desserts" loading="lazy"><div class="msio"></div><div class="mslb"><p class="mscat">Sweets</p><h4 class="msn">Desserts</h4></div></div>
+  </div>
+
+  <section class="ts-new">
+    <!-- Left fixed label -->
+    <div class="ts-label">
+      <p class="ey" style="color:var(--coffee)">Guest Voices</p>
+      <h2 class="ts-heading">What they<br><em>say.</em></h2>
+      <div class="ts-count-wrap">
+        <span class="ts-count-num" id="tsCountNum">0</span>
+        <span class="ts-count-plus">+</span>
+      </div>
+      <div class="ts-count-label">happy guests served</div>
+    </div>
+
+    <!-- Right scrolling strip -->
+    <div class="ts-scroll-area" style="position:relative">
+      <!-- Progress bar -->
+      <div class="ts-progress-track"><div class="ts-progress-fill"></div></div>
+      <div class="ts-track">
+
+        <div class="ts-card ts-card--lg">
+          <div class="ts-stars">★★★★★</div>
+          <blockquote class="ts-quote">"This place has become my second home. Cold brew at 11 PM while working on my thesis — absolute perfection. The ambience is unreal for Hyderabad."</blockquote>
+          <div class="ts-author">
+            <div class="ts-initials">PM</div>
+            <div>
+              <div class="ts-name">Priya M.</div>
+              <div class="ts-role">Design Student, BITS Pilani Hyderabad</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ts-card ts-card--sm ts-card--dark">
+          <div class="ts-stars" style="color:var(--warm)">★★★★★</div>
+          <blockquote class="ts-quote">"The cheese Maggi at midnight with a hot cappuccino — I tell every single person about this place."</blockquote>
+          <div class="ts-author">
+            <div class="ts-initials ts-initials--light">AR</div>
+            <div>
+              <div class="ts-name" style="color:var(--ivory)">Arjun R.</div>
+              <div class="ts-role" style="color:rgba(250,247,242,.45)">Software Engineer, Gachibowli</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ts-card ts-card--sm">
+          <div class="ts-stars">★★★★★</div>
+          <blockquote class="ts-quote">"We drove 20 minutes specifically for Bean There's caramel frappe. The energy — it all just works. This is what Hyderabad needed."</blockquote>
+          <div class="ts-author">
+            <div class="ts-initials">SR</div>
+            <div>
+              <div class="ts-name">Sneha &amp; Rohit</div>
+              <div class="ts-role">DLF Gachibowli</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ts-card ts-card--feature">
+          <div class="ts-feature-num">12:30</div>
+          <div class="ts-feature-sub">Open every night until AM</div>
+          <div class="ts-feature-tag">The only cafe that stays as late as you do.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <style>
+  /* ── TESTIMONIALS REDESIGN ─────────────────────────── */
+  .ts-new{
+    display:grid;
+    grid-template-columns:340px 1fr;
+    min-height:90vh;
+    background:var(--cream);
+    overflow:hidden;
+  }
+  .ts-label{
+    padding:7rem 3.5rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    border-right:1px solid var(--sand);
+    position:sticky;
+    top:0;
+    height:100vh;
+    align-self:start;
+  }
+  .ts-heading{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(3rem,4.5vw,5rem);
+    font-weight:600;
+    line-height:1;
+    color:var(--espresso);
+    letter-spacing:-.02em;
+    margin-bottom:2rem;
+  }
+  .ts-heading em{font-style:italic;color:var(--coffee)}
+  .ts-total{
+    font-size:.7rem;
+    letter-spacing:.25em;
+    text-transform:uppercase;
+    color:var(--tl);
+    padding-top:2rem;
+    border-top:1px solid var(--sand);
+  }
+
+  /* Scroll area */
+  .ts-scroll-area{
+    padding:5rem 4rem 5rem 4rem;
+    overflow-x:auto;
+    display:flex;
+    align-items:center;
+    scrollbar-width:none;
+  }
+  .ts-scroll-area::-webkit-scrollbar{display:none}
+
+  .ts-track{
+    display:flex;
+    gap:1.5rem;
+    align-items:stretch;
+  }
+
+  /* Cards */
+  .ts-card{
+    border:1.5px solid var(--sand);
+    background:var(--ivory);
+    padding:2.8rem;
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease);
+  }
+  .ts-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 24px 60px rgba(62,34,16,.1);
+    border-color:var(--warm);
+  }
+  .ts-card--lg{
+    width:360px;
+    min-height:420px;
+    background:var(--ivory);
+  }
+  .ts-card--sm{
+    width:300px;
+    min-height:380px;
+  }
+  .ts-card--dark{
+    background:var(--espresso);
+    border-color:rgba(250,247,242,.1);
+  }
+  .ts-card--dark:hover{border-color:var(--warm)}
+
+  .ts-card--feature{
+    width:260px;
+    min-height:380px;
+    background:var(--coffee);
+    border-color:transparent;
+    justify-content:flex-end;
+    padding:3rem;
+  }
+  .ts-card--feature:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(62,34,16,.2)}
+  .ts-feature-num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:5rem;
+    font-weight:600;
+    color:var(--ivory);
+    line-height:1;
+    margin-bottom:.3rem;
+  }
+  .ts-feature-sub{
+    font-size:.65rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:rgba(250,247,242,.55);
+    margin-bottom:2rem;
+  }
+  .ts-feature-tag{
+    font-family:'Libre Baskerville',serif;
+    font-size:1rem;
+    font-style:italic;
+    color:var(--ivory);
+    line-height:1.6;
+    border-top:1px solid rgba(250,247,242,.25);
+    padding-top:1.5rem;
+  }
+
+  .ts-stars{
+    font-size:.75rem;
+    letter-spacing:.12em;
+    color:var(--gold);
+    margin-bottom:1.5rem;
+  }
+  .ts-quote{
+    font-family:'Libre Baskerville',serif;
+    font-size:.93rem;
+    font-style:italic;
+    line-height:1.85;
+    color:var(--td);
+    flex:1;
+    margin-bottom:2rem;
+  }
+  .ts-card--dark .ts-quote{color:rgba(250,247,242,.72)}
+
+  .ts-author{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+  }
+  .ts-initials{
+    width:40px;height:40px;
+    border-radius:50%;
+    background:var(--sand);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.65rem;
+    font-weight:600;
+    letter-spacing:.1em;
+    color:var(--coffee);
+    flex-shrink:0;
+  }
+  .ts-initials--light{background:rgba(250,247,242,.12);color:var(--warm)}
+  .ts-name{
+    font-size:.8rem;
+    font-weight:600;
+    color:var(--espresso);
+    letter-spacing:.06em;
+  }
+  .ts-role{
+    font-size:.72rem;
+    color:var(--tl);
+    margin-top:.2rem;
+  }
+
+  @media(max-width:900px){
+    .ts-new{grid-template-columns:1fr}
+    .ts-label{position:static;height:auto;padding:5rem 1.8rem 2rem;border-right:none;border-bottom:1px solid var(--sand)}
+    .ts-scroll-area{padding:2.5rem 1.8rem}
+  }
+
+  /* ── PREMIUM ANIMATION LAYER ─────────────────── */
+
+  /* Cards animate in as they enter viewport */
+  .ts-card{
+    opacity:0;
+    transform:translateY(36px);
+    transition:
+      opacity .8s cubic-bezier(0.22,1,0.36,1),
+      transform .8s cubic-bezier(0.22,1,0.36,1),
+      box-shadow .5s var(--ease),
+      border-color .5s var(--ease);
+  }
+  .ts-card.ts-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+  /* Stagger delays */
+  .ts-card:nth-child(1){transition-delay:.05s}
+  .ts-card:nth-child(2){transition-delay:.18s}
+  .ts-card:nth-child(3){transition-delay:.31s}
+  .ts-card:nth-child(4){transition-delay:.44s}
+
+  /* Magnetic spotlight — glowing patch that follows mouse inside card */
+  .ts-card{position:relative;overflow:hidden}
+  .ts-spotlight{
+    pointer-events:none;
+    position:absolute;
+    width:260px;height:260px;
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(184,147,90,.13) 0%, transparent 70%);
+    opacity:0;
+    transition:opacity .4s ease;
+    z-index:0;
+  }
+  .ts-card--dark .ts-spotlight{
+    background:radial-gradient(circle, rgba(184,147,90,.18) 0%, transparent 70%);
+  }
+  .ts-card--feature .ts-spotlight{
+    background:radial-gradient(circle, rgba(250,247,242,.18) 0%, transparent 70%);
+  }
+  .ts-card:hover .ts-spotlight{opacity:1}
+  /* Keep card content above spotlight */
+  .ts-stars,.ts-quote,.ts-author,.ts-feature-num,.ts-feature-sub,.ts-feature-tag{position:relative;z-index:1}
+
+  /* Animated quote mark that draws in */
+  .ts-card--lg::before,.ts-card--sm:not(.ts-card--dark)::before{
+    content:'"';
+    font-family:'Cormorant Garamond',serif;
+    font-size:9rem;
+    font-weight:700;
+    color:var(--sand);
+    position:absolute;
+    top:-1rem;
+    right:1.5rem;
+    line-height:1;
+    pointer-events:none;
+    opacity:0;
+    transform:scale(.7) rotate(-12deg);
+    transition:opacity .7s var(--ease), transform .7s var(--ease);
+    z-index:0;
+  }
+  .ts-card.ts-visible::before{
+    opacity:1;
+    transform:scale(1) rotate(0deg);
+  }
+
+  /* Live review counter animation */
+  .ts-count-wrap{
+    display:flex;
+    align-items:baseline;
+    gap:.35rem;
+    margin-top:2.5rem;
+  }
+  .ts-count-num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:3.5rem;
+    font-weight:600;
+    color:var(--espresso);
+    line-height:1;
+    letter-spacing:-.03em;
+  }
+  .ts-count-plus{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2rem;
+    font-weight:300;
+    color:var(--coffee);
+  }
+  .ts-count-label{
+    font-size:.65rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--tl);
+    margin-top:.5rem;
+  }
+
+  /* Thin progress bar that fills as cards reveal */
+  .ts-progress-track{
+    position:absolute;
+    bottom:0;left:0;right:0;
+    height:2px;
+    background:var(--sand);
+  }
+  .ts-progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(to right, var(--coffee), var(--warm));
+    transition:width .6s cubic-bezier(0.22,1,0.36,1);
+  }
+  </style>
+
+  <script>
+  (function(){
+    // ── Spotlight (mouse follow glow) ─────────────────
+    document.querySelectorAll('.ts-card').forEach(card => {
+      // Inject spotlight div
+      const spot = document.createElement('div');
+      spot.className = 'ts-spotlight';
+      card.insertBefore(spot, card.firstChild);
+
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        spot.style.left = (e.clientX - rect.left) + 'px';
+        spot.style.top  = (e.clientY - rect.top)  + 'px';
+      });
+    });
+
+    // ── Scroll-in reveal with stagger ─────────────────
+    const cards = document.querySelectorAll('.ts-card');
+    const cardObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('ts-visible');
+          cardObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    cards.forEach(c => cardObs.observe(c));
+
+    // ── Scroll progress bar ────────────────────────────
+    const scrollArea = document.querySelector('.ts-scroll-area');
+    const track = document.querySelector('.ts-progress-track');
+    if (scrollArea && track) {
+      const fill = track.querySelector('.ts-progress-fill');
+      scrollArea.addEventListener('scroll', () => {
+        const pct = scrollArea.scrollLeft / (scrollArea.scrollWidth - scrollArea.clientWidth);
+        fill.style.width = Math.min(100, pct * 100) + '%';
+      });
+    }
+
+    // ── Animated counter ──────────────────────────────
+    function animateCount(el, target, duration) {
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.floor(ease * target);
+        if (t < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(step);
+    }
+    const countEl = document.getElementById('tsCountNum');
+    if (countEl) {
+      const countObs = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) {
+          animateCount(countEl, 1000, 1800);
+          countObs.disconnect();
+        }
+      }, { threshold: 0.5 });
+      countObs.observe(countEl);
+    }
+  })();
+  </script>
+
+  <div class="vs">
+    <div class="vi"><img src="https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?w=1200&q=90" alt="Coffee" loading="lazy"></div>
+    <div class="vc">
+      <p class="ey rv">Find Us</p>
+      <h2 class="hxl rv d1"><em>Tonight</em> is a good night for coffee.</h2>
+      <p class="va rv d2">APHB PHASE-4, MIG-129, APHB Colony,<br>DLF, Gachibowli, Hyderabad 500032<br><br>Open Daily &bull; Until 12:30 AM</p>
+      <a class="bl rv d3" style="margin-top:2.5rem;display:inline-block;border-color:rgba(250,247,242,.4);color:var(--ivory)" onclick="showPage('contact')">Get Directions</a>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<div id="page-menu" class="page">
+  <div class="ph"><div class="phbg" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1920&q=90')"></div><div class="pho"></div><div class="phc"><p class="ey">Gachibowli's Finest</p><h1>The <em>Menu</em></h1></div></div>
+
+  <div class="mcats" id="mcats">
+    <button class="cb active" onclick="fmenu('all',this)">All</button>
+    <button class="cb" onclick="fmenu('hot',this)">Hot Coffees</button>
+    <button class="cb" onclick="fmenu('cold',this)">Cold Coffees</button>
+    <button class="cb" onclick="fmenu('tea',this)">Teas</button>
+    <button class="cb" onclick="fmenu('maggi',this)">Maggi</button>
+    <button class="cb" onclick="fmenu('sandwich',this)">Sandwiches</button>
+    <button class="cb" onclick="fmenu('snacks',this)">Snacks</button>
+    <button class="cb" onclick="fmenu('mocktail',this)">Mocktails</button>
+    <button class="cb" onclick="fmenu('dessert',this)">Desserts</button>
+  </div>
+
+  <div class="fi" id="feat">
+    <div class="fim"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=1200&q=90" alt="Cold Brew" loading="lazy"></div>
+    <div class="fib"><span class="fbg">Signature Special</span><h2 class="ft">The Late Night<em> Cold Brew</em></h2><p class="fd">18 hours of patient steeping transforms our single-origin beans into something extraordinary. Served over hand-cut ice with oat milk and cinnamon.</p><p class="fp">&#8377; 180</p></div>
+  </div>
+
+  <section class="msec">
+    <div class="menu-section" data-section="hot">
+      <div class="msec-head">
+        <div><div class="msec-count">01 — Hot</div><h2 class="mst">Hot <em>Coffees</em></h2><div class="ml"></div></div>
+      </div>
+      <div class="mg">
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Espresso</div><div class="mcd">Pure concentrated shot. Intense, aromatic, bold.</div></div><div class="mc-right"><div class="mcp">₹ 80</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Cappuccino <span class="mtag">Popular</span></div><div class="mcd">Espresso, steamed milk, thick velvety foam.</div></div><div class="mc-right"><div class="mcp">₹ 120</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Latte</div><div class="mcd">Smooth espresso with silky steamed milk.</div></div><div class="mc-right"><div class="mcp">₹ 130</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Americano</div><div class="mcd">Espresso diluted to a long, clean finish.</div></div><div class="mc-right"><div class="mcp">₹ 100</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Mocha <span class="mtag">Must Try</span></div><div class="mcd">Espresso, chocolate, steamed milk. Decadent.</div></div><div class="mc-right"><div class="mcp">₹ 150</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Flat White</div><div class="mcd">Double ristretto, microfoam, balanced.</div></div><div class="mc-right"><div class="mcp">₹ 140</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Cinnamon Coffee</div><div class="mcd">Warm spice meets bold espresso, dusted finish.</div></div><div class="mc-right"><div class="mcp">₹ 150</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Hazelnut Coffee <span class="mtag">Favourite</span></div><div class="mcd">Rich hazelnut syrup, creamy latte, nutty warmth.</div></div><div class="mc-right"><div class="mcp">₹ 160</div></div></div>
+      </div>
+    </div>
+
+    <div class="menu-section" data-section="cold">
+      <div class="msec-head">
+        <div><div class="msec-count">02 — Cold</div><h2 class="mst">Cold <em>Coffees</em></h2><div class="ml"></div></div>
+      </div>
+      <div class="mg">
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Cold Brew <span class="mtag">Signature</span></div><div class="mcd">18-hour steeped, smooth, clean finish.</div></div><div class="mc-right"><div class="mcp">₹ 180</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Vanilla Cold Coffee</div><div class="mcd">Blended iced coffee with Madagascar vanilla.</div></div><div class="mc-right"><div class="mcp">₹ 160</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Iced Latte</div><div class="mcd">Espresso over ice with chilled milk. Clean.</div></div><div class="mc-right"><div class="mcp">₹ 150</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Chocolate Frappe <span class="mtag">Best Seller</span></div><div class="mcd">Blended iced mocha, cream, chocolate drizzle.</div></div><div class="mc-right"><div class="mcp">₹ 170</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Caramel Frappe <span class="mtag">Favourite</span></div><div class="mcd">Blended, whipped, drizzled in golden caramel.</div></div><div class="mc-right"><div class="mcp">₹ 170</div></div></div>
+      </div>
+    </div>
+
+    <div class="menu-section" data-section="tea">
+      <div class="msec-head">
+        <div><div class="msec-count">03 — Tea</div><h2 class="mst"><em>Teas</em></h2><div class="ml"></div></div>
+      </div>
+      <div class="mg">
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Masala Tea <span class="mtag">Classic</span></div><div class="mcd">Cardamom, ginger, cloves. The Indian soul.</div></div><div class="mc-right"><div class="mcp">₹ 70</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Green Tea</div><div class="mcd">Delicate, fresh, antioxidant rich.</div></div><div class="mc-right"><div class="mcp">₹ 80</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Lemon Tea</div><div class="mcd">Fresh lemon, black tea, honey.</div></div><div class="mc-right"><div class="mcp">₹ 80</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Ginger Tea</div><div class="mcd">Bold, warming, freshly crushed ginger.</div></div><div class="mc-right"><div class="mcp">₹ 70</div></div></div>
+      </div>
+    </div>
+
+    <div class="menu-section" data-section="maggi">
+      <div class="msec-head">
+        <div><div class="msec-count">04 — Comfort</div><h2 class="mst">Signature <em>Maggi</em></h2><div class="ml"></div></div>
+      </div>
+      <div class="mg">
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Cheese Maggi <span class="mtag">Must Have</span></div><div class="mcd">Loaded with gooey cheese, herbs and butter.</div></div><div class="mc-right"><div class="mcp">₹ 120</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Masala Maggi</div><div class="mcd">Classic Maggi with aromatic Indian spices.</div></div><div class="mc-right"><div class="mcp">₹ 100</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Veg Loaded Maggi <span class="mtag">Fan Fave</span></div><div class="mcd">Peppers, corn, peas, cheese. Fully loaded.</div></div><div class="mc-right"><div class="mcp">₹ 140</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Egg Maggi</div><div class="mcd">Soft scrambled egg folded into masala Maggi.</div></div><div class="mc-right"><div class="mcp">₹ 130</div></div></div>
+      </div>
+    </div>
+
+    <div class="menu-section" data-section="sandwich">
+      <div class="msec-head">
+        <div><div class="msec-count">05 — Bites</div><h2 class="mst"><em>Sandwiches</em></h2><div class="ml"></div></div>
+      </div>
+      <div class="mg">
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Veg Sandwich</div><div class="mcd">Fresh veggies, herbs, toasted sourdough.</div></div><div class="mc-right"><div class="mcp">₹ 100</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Cheese Corn Sandwich <span class="mtag">Popular</span></div><div class="mcd">Sweet corn, melted cheese, crispy bread.</div></div><div class="mc-right"><div class="mcp">₹ 120</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Paneer Sandwich</div><div class="mcd">Tandoori paneer, mint chutney, crisp toast.</div></div><div class="mc-right"><div class="mcp">₹ 140</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Grilled Veg Sandwich <span class="mtag">Hot Pick</span></div><div class="mcd">Seasonal veggies, garlic butter, pressed crisp.</div></div><div class="mc-right"><div class="mcp">₹ 120</div></div></div>
+      </div>
+    </div>
+
+    <div class="menu-section" data-section="snacks">
+      <div class="msec-head">
+        <div><div class="msec-count">06 — Snacks</div><h2 class="mst">Late Night <em>Snacks</em></h2><div class="ml"></div></div>
+      </div>
+      <div class="mg">
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Veg Puff</div><div class="mcd">Flaky pastry, spiced potato filling, fresh herbs.</div></div><div class="mc-right"><div class="mcp">₹ 60</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Paneer Puff <span class="mtag">Hot Pick</span></div><div class="mcd">Spiced cottage cheese, golden pastry shell.</div></div><div class="mc-right"><div class="mcp">₹ 80</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Nachos</div><div class="mcd">Crispy tortilla chips, salsa, sour cream.</div></div><div class="mc-right"><div class="mcp">₹ 130</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">French Fries</div><div class="mcd">Golden, seasoned, served with house dip.</div></div><div class="mc-right"><div class="mcp">₹ 90</div></div></div>
+      </div>
+    </div>
+
+    <div class="menu-section" data-section="mocktail">
+      <div class="msec-head">
+        <div><div class="msec-count">07 — Mocktails</div><h2 class="mst">Fresh <em>Mocktails</em></h2><div class="ml"></div></div>
+      </div>
+      <div class="mg">
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Mojito <span class="mtag">Classic</span></div><div class="mcd">Fresh mint, lime, soda, crushed ice.</div></div><div class="mc-right"><div class="mcp">₹ 120</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Blue Lagoon <span class="mtag">Signature</span></div><div class="mcd">Blue curacao, lemon, soda, mint.</div></div><div class="mc-right"><div class="mcp">₹ 140</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Lemon Soda</div><div class="mcd">Zingy, refreshing, chilled with mint.</div></div><div class="mc-right"><div class="mcp">₹ 80</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Fruit Punch</div><div class="mcd">Seasonal fruits, house blend, chilled.</div></div><div class="mc-right"><div class="mcp">₹ 130</div></div></div>
+      </div>
+    </div>
+
+    <div class="menu-section" data-section="dessert">
+      <div class="msec-head">
+        <div><div class="msec-count">08 — Desserts</div><h2 class="mst">Sweet <em>Endings</em></h2><div class="ml"></div></div>
+      </div>
+      <div class="mg">
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Brownie <span class="mtag">Best Seller</span></div><div class="mcd">Warm, fudgy, dark chocolate with vanilla ice cream.</div></div><div class="mc-right"><div class="mcp">₹ 150</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Cheesecake</div><div class="mcd">New York style, fresh berry compote, buttery base.</div></div><div class="mc-right"><div class="mcp">₹ 180</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Waffles <span class="mtag">Favourite</span></div><div class="mcd">Crisp Belgian waffle, maple syrup, cream.</div></div><div class="mc-right"><div class="mcp">₹ 180</div></div></div>
+        <div class="mc rv"><div class="mc-left"><div class="mcn">Tiramisu <span class="mtag">Premium</span></div><div class="mcd">Italian classic, espresso, mascarpone, cocoa.</div></div><div class="mc-right"><div class="mcp">₹ 200</div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <div class="ph" style="height:68vh"><div class="phbg" style="background-image:url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1920&q=90');background-position:center 40%"></div><div class="pho"></div><div class="phc"><p class="ey">Our Story</p><h1>Born from<br><em>a late night dream.</em></h1></div></div>
+  <div class="stg">
+    <div class="stw rv"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=90" alt="Interior" loading="lazy"><div class="stcap">Gachibowli, Hyderabad</div></div>
+    <div class="stc"><p class="rv">"We wanted a place that felt like it was made for us — for the dreamers who work past midnight, the students with three assignments due, the friends who can't end a conversation."</p><p class="rv d1">Kumar and Shaker grew up in Hyderabad. They watched the city evolve — the tech corridors, the late-night traffic, the restless ambitious youth that never quite found a space that felt like theirs.</p><p class="rv d2">Bean There wasn't born in a business plan. It was born over bad vending machine coffee at 11 PM, when both said: "Someone needs to fix this."</p></div>
+  </div>
+  <div class="wq" style="height:60vh">
+    <img src="https://images.unsplash.com/photo-1452830978618-d6feae7d0ffa?w=1920&q=90" alt="Coffee Creativity" loading="lazy">
+    <div class="wqo"></div>
+    <div class="wqt rv"><blockquote>"Coffee is the <strong>punctuation</strong> between the chapters of your night."</blockquote></div>
+  </div>
+  <div class="stg rv2">
+    <div class="stw rv"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=90" alt="Coffee Culture" loading="lazy"></div>
+    <div class="stc"><p class="rv">"Hyderabad runs at its most honest after 10 PM. That's when the real conversations happen — the ones that change you."</p><p class="rv d1">They chose Gachibowli deliberately. The neighborhood pulses with startup energy, university life, and a generation of young Indians rewriting what ambition looks like.</p><p class="rv d2">Every detail — the warm lighting, the music, the Maggi at midnight — is an act of hospitality. A promise that this is a safe, comfortable, inspiring place to simply be.</p></div>
+  </div>
+  <div class="vw">
+    <div style="text-align:center"><p class="ey rv" style="justify-content:center">What We Stand For</p><h2 class="hxl rv d1" style="text-align:center">The <em>principles</em> behind the cup</h2></div>
+    <div class="vg">
+      <div class="vcd rv"><span class="vn">01</span><h3 class="vt">Warmth First</h3><p class="vb">Every guest who walks in is met with the same warmth — regardless of what they order or how long they stay.</p></div>
+      <div class="vcd rv d1"><span class="vn">02</span><h3 class="vt">Craft Without Compromise</h3><p class="vb">We never rush the coffee. We never compromise on ingredients. Every item has been refined until it's exactly right.</p></div>
+      <div class="vcd rv d2"><span class="vn">03</span><h3 class="vt">Space to Think</h3><p class="vb">Bean There is designed for ideas. For the late-night study session, the brainstorm that won't wait, the conversation that needs good lighting.</p></div>
+    </div>
+  </div>
+  <div class="fw">
+    <p class="ey rv" style="justify-content:center">The Founders</p>
+    <h2 class="hxl rv d1" style="text-align:center">The <em>minds</em> behind the magic</h2>
+    <div class="fg">
+      <div class="fcd rv"><img class="fimg" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=90" alt="Kumar"><h3 class="fn">Kumar</h3><p class="fr">Co-Founder &amp; Concept Director</p><p class="fb">Kumar is the soul of Bean There's aesthetic. He believes a cafe is not just a space — it's a feeling, a memory, a chapter in someone's story.</p></div>
+      <div class="fcd rv d1"><img class="fimg" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=90" alt="Shaker"><h3 class="fn">Shaker</h3><p class="fr">Co-Founder &amp; Operations Director</p><p class="fb">Shaker's obsession with quality, hospitality, and the perfect cup has shaped everything from the menu to the music playlist that fills the cafe every night.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div id="page-experience" class="page">
+  <div class="exph"><div class="exphbg"></div><div class="expho"></div><div class="exphc"><h1>The<em>Vibe.</em></h1><p>A place you come back to, long after the coffee is gone.</p></div></div>
+  <div class="expm">
+    <div class="ext w"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1920&q=90" alt="Late Night" loading="lazy"><div class="exto"></div><div class="extb"><p class="extt">After Hours</p><h2 class="extit">Late Night <em>Conversations</em></h2><p class="extq">"The kind of talks that only happen when it's past midnight and the coffee has made everyone honest."</p></div></div>
+    <div class="ext"><img src="https://images.unsplash.com/photo-1452830978618-d6feae7d0ffa?w=900&q=90" alt="Creativity" loading="lazy"><div class="exto"></div><div class="extb"><p class="extt">For the Makers</p><h2 class="extit">Coffee &amp; <em>Creativity</em></h2><p class="extq">"Some of Hyderabad's best ideas were written on napkins here."</p></div></div>
+    <div class="ext"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=90" alt="Rainy Nights" loading="lazy"><div class="exto"></div><div class="extb"><p class="extt">Monsoon Magic</p><h2 class="extit">Rainy <em>Hyderabad Nights</em></h2><p class="extq">"Rain against the windows, warm cup in your hands — no better combination exists."</p></div></div>
+    <div class="ext"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=90" alt="Study" loading="lazy"><div class="exto"></div><div class="extb"><p class="extt">Work Mode</p><h2 class="extit">Study <em>Sessions</em></h2><p class="extq">"Deadlines are easier when the coffee is this good and the ambience this right."</p></div></div>
+    <div class="ext"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=900&q=90" alt="Weekend" loading="lazy"><div class="exto"></div><div class="extb"><p class="extt">Saturday Energy</p><h2 class="extit">Weekend <em>Chill Vibes</em></h2><p class="extq">"Nothing on the agenda. Coffee in hand. Friends across the table. Perfect."</p></div></div>
+    <div class="ext"><img src="https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?w=900&q=90" alt="Midnight" loading="lazy"><div class="exto"></div><div class="extb"><p class="extt">After 10 PM</p><h2 class="extit">Midnight <em>Coffee Runs</em></h2><p class="extq">"Open until 12:30. Because good things don't always happen before midnight."</p></div></div>
+  </div>
+  <div class="nc"><div class="ncbg"></div><div class="nco"></div><div class="ncc"><p class="ey rv" style="justify-content:center">Hyderabad After Dark</p><h2 class="rv d1">This city never <em>really</em> sleeps.</h2><p class="rv d2">And neither do we. Bean There is the late-night city's living room — warm, caffeinated, and always open when you need it most.</p><a class="bd rv d3" style="margin-top:3rem;display:inline-block" onclick="showPage('contact')">Plan Your Visit</a></div></div>
+</div>
+
+<!-- GALLERY -->
+<div id="page-gallery" class="page">
+  <div class="ph" style="height:52vh"><div class="phbg" style="background-image:url('https://images.unsplash.com/photo-1498804103079-a6351b050096?w=1920&q=90')"></div><div class="pho"></div><div class="phc"><p class="ey">The Space</p><h1>Inside <em>Bean There</em></h1></div></div>
+  <div class="gm">
+    <div class="gi"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=85" alt="Interior" loading="lazy"><div class="gio"><span>Interiors</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=85" alt="Coffee" loading="lazy"><div class="gio"><span>Coffees</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=85" alt="Night" loading="lazy"><div class="gio"><span>Night Vibes</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=85" alt="Ambience" loading="lazy"><div class="gio"><span>Ambience</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=800&q=85" alt="Cappuccino" loading="lazy"><div class="gio"><span>Cappuccino</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=85" alt="Friends" loading="lazy"><div class="gio"><span>Friends</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1452830978618-d6feae7d0ffa?w=800&q=85" alt="Work" loading="lazy"><div class="gio"><span>Work Sessions</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=85" alt="Cold Brew" loading="lazy"><div class="gio"><span>Cold Brew</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=85" alt="Late Night" loading="lazy"><div class="gio"><span>Late Night</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=85" alt="Cup" loading="lazy"><div class="gio"><span>Signature Cup</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?w=800&q=85" alt="Desserts" loading="lazy"><div class="gio"><span>Desserts</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=800&q=85" alt="Bar" loading="lazy"><div class="gio"><span>The Bar</span></div></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <div class="ph" style="height:50vh"><div class="phbg" style="background-image:url('https://images.unsplash.com/photo-1485182708500-e8f1f318ba72?w=1920&q=90');background-position:center 70%"></div><div class="pho"></div><div class="phc"><p class="ey">Come Find Us</p><h1>Let's <em>Connect</em></h1></div></div>
+  <div class="hr2">
+    <div class="hc"><p class="hlb">Days</p><p class="hv">Open Daily</p></div>
+    <div class="hc"><p class="hlb">Hours</p><p class="hv">Until 12:30 AM</p></div>
+    <div class="hc"><p class="hlb">Location</p><p class="hv">DLF, Gachibowli</p></div>
+  </div>
+  <div class="cl">
+    <div class="cs">
+      <div class="cb2 rv"><p class="clb">Address</p><p class="cv">APHB PHASE-4, MIG-129,<br>APHB Colony, DLF,<br>Gachibowli, Hyderabad,<br>Telangana 500032</p></div>
+      <div class="cb2 rv d1"><p class="clb">Hours</p><p class="cv">Open Daily<br>Until 12:30 AM</p></div>
+      <div class="cb2 rv d2"><p class="clb">Founders</p><p class="cv">Kumar &amp; Shaker</p></div>
+      <div class="cb2 rv d3"><p class="clb">Follow</p><p class="cv"><a href="#">@beanthere.hyd</a><br><a href="#">Instagram &bull; Facebook</a></p></div>
+    </div>
+    <div class="fs">
+      <p class="ey rv">Enquire or Reserve</p>
+      <h2 class="hxl rv d1" style="font-size:2.4rem;margin-bottom:3rem">We'd love to <em>hear from you</em></h2>
+      <div class="fr2">
+        <div class="fg2 rv"><label class="flb">Full Name</label><input class="fc" type="text" placeholder="Your name" id="f-name"></div>
+        <div class="fg2 rv d1"><label class="flb">Phone</label><input class="fc" type="tel" placeholder="+91 XXXXXXXXXX" id="f-phone"></div>
+      </div>
+      <div class="fg2 rv"><label class="flb">Email</label><input class="fc" type="email" placeholder="your@email.com" id="f-email"></div>
+      <div class="fg2 rv d1"><label class="flb">Enquiry Type</label>
+        <select class="fc" id="f-type">
+          <option value="">Select type</option>
+          <option>Table Reservation</option>
+          <option>Private Event</option>
+          <option>Feedback</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fg2 rv d2"><label class="flb">Message</label><textarea class="fc fta" placeholder="Tell us more..." id="f-msg"></textarea></div>
+      <button type="button" class="fsub rv d3" onclick="handleForm(this)">Send Enquiry</button>
+    </div>
+  </div>
+  <div class="mw"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.764752804869!2d78.35!3d17.44!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93e4c7c89c03%3A0x6a4e9e73b9c2b1a!2sGachibowli%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1690000000000!5m2!1sen!2sin" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bean There Location Map"></iframe></div>
+</div>
+
+<footer>
+  <div class="fgd">
+    <div><span class="flo" onclick="showPage('home')">Bean There</span><p class="ftag2">Bold Brews &bull; Chill Vibes</p><p class="fab">Hyderabad's most loved late-night cafe. Where great coffee meets good company, every night until 12:30 AM.</p></div>
+    <div><p class="fct">Navigate</p><ul class="fls"><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('menu')">Menu</a></li><li><a onclick="showPage('about')">Our Story</a></li><li><a onclick="showPage('experience')">Experience</a></li><li><a onclick="showPage('gallery')">Gallery</a></li></ul></div>
+    <div><p class="fct">Menu</p><ul class="fls"><li><a onclick="showPage('menu')">Hot Coffees</a></li><li><a onclick="showPage('menu')">Cold Coffees</a></li><li><a onclick="showPage('menu')">Signature Maggi</a></li><li><a onclick="showPage('menu')">Sandwiches</a></li><li><a onclick="showPage('menu')">Desserts</a></li></ul></div>
+    <div><p class="fct">Visit</p><ul class="fls"><li><a style="cursor:default;line-height:1.7;font-size:.83rem">APHB PHASE-4, MIG-129,<br>APHB Colony, DLF,<br>Gachibowli, Hyderabad 500032</a></li><li style="margin-top:.7rem"><a style="cursor:default">Open Daily &bull; Until 12:30 AM</a></li></ul></div>
+  </div>
+  <div class="fbot"><p class="fcp">&copy; 2025 Bean There. All rights reserved. Crafted with care in Hyderabad.</p><div class="fso"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Google Maps</a></div></div>
+</footer>
+
+<script>
+// ─── PAGE NAVIGATION ───────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  // Reset scroll
+  window.scrollTo(0, 0);
+  scrollTarget = 0;
+  scrollCurrent = 0;
+  // Re-run reveal on visible elements after brief paint
+  setTimeout(initReveal, 60);
+}
+
+// ─── NAV SCROLL STYLE ─────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('sc', window.scrollY > 60);
+  // Hero parallax
+  const heroBg = document.getElementById('heroBg');
+  if (heroBg && document.getElementById('page-home').classList.contains('active')) {
+    heroBg.style.transform = `scale(1.06) translateY(${window.scrollY * 0.18}px)`;
+  }
+  scrollTarget = window.scrollY;
+  scrollCurrent = window.scrollY;
+});
+
+// ─── SCROLL REVEAL ─────────────────────────────────────────────────
+function initReveal() {
+  const els = document.querySelectorAll('.rv:not(.in)');
+  if (!els.length) return;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => obs.observe(el));
+}
+initReveal();
+
+// ─── MENU FILTER ───────────────────────────────────────────────────
+function fmenu(cat, btn) {
+  // Update active button
+  document.querySelectorAll('.cb').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const feat = document.getElementById('feat');
+  const sections = document.querySelectorAll('.menu-section');
+
+  if (cat === 'all') {
+    feat.style.display = 'grid';
+    sections.forEach(s => s.classList.remove('hidden'));
+  } else {
+    feat.style.display = 'none';
+    sections.forEach(s => {
+      if (s.getAttribute('data-section') === cat) {
+        s.classList.remove('hidden');
+      } else {
+        s.classList.add('hidden');
+      }
+    });
+  }
+  // Re-trigger reveal for newly visible items
+  setTimeout(initReveal, 50);
+}
+
+// ─── CONTACT FORM ──────────────────────────────────────────────────
+function handleForm(btn) {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { document.getElementById('f-name').focus(); return; }
+  btn.textContent = 'Message Sent — Thank You!';
+  btn.style.background = 'var(--coffee)';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Send Enquiry';
+    btn.style.background = '';
+    btn.disabled = false;
+    ['f-name','f-phone','f-email','f-type','f-msg'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+  }, 4000);
+}
+
+// ─── MOBILE NAV ────────────────────────────────────────────────────
+function toggleMob() {
+  const m = document.getElementById('mob');
+  const isOpen = m.style.display === 'flex';
+  m.style.display = isOpen ? 'none' : 'flex';
+  document.body.style.overflow = isOpen ? '' : 'hidden';
+}
+
+// ─── SCROLL TRACKING (no custom lerp — native scroll only) ─────────
+let scrollTarget = 0, scrollCurrent = 0;
+</script>
+</body>
+</html>
